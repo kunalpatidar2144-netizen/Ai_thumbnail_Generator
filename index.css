@@ -1,3 +1,67 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: #252438;
+  background: #f7f6f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  min-width: 320px;
+  background: #f7f6f3;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.studio-background {
+  background-color: #f7f6f3;
+  background-image:
+    radial-gradient(ellipse at 9% 5%, rgba(227, 222, 255, 0.3), transparent 34rem),
+    radial-gradient(ellipse at 94% 52%, rgba(255, 231, 221, 0.28), transparent 35rem),
+    linear-gradient(rgba(67, 59, 90, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 59, 90, 0.018) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+}
+
+.studio-gradient-text {
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  background: linear-gradient(105deg, #6d5bd0 4%, #9a62cb 53%, #df796d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection {
+  color: #252438;
+  background: #e4dfff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

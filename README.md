@@ -1,23 +1,6 @@
 # AI Thumbnail Generator
 
-Generate YouTube thumbnails instantly using AI. Upload a photo, add context, and get AI-crafted results in both 16:9 and 9:16 aspect ratios.
-
-## Screenshots
-
-### Sign In
-![Login Interface](./images/1.png)
-
-### Set Your Preferences
-![Settings Panel](./images/2.png)
-
-### Generate Thumbnail
-![Progress Tracking](./images/3.png)
-
-### Preview
-![Generated Thumbnails](./images/4.png)
-
-### Final Results
-![Download & Export](./images/5.png)
+Generate six YouTube thumbnails (three landscape and three portrait) using a model running locally on your PC. Your uploaded photo stays on your computer.
 
 ## Installation
 
@@ -27,51 +10,31 @@ npm install
 
 ## Configuration
 
-Users sign in with their Google account, handled by [Supabase Auth](https://supabase.com/docs/guides/auth), then add their own Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). The key is saved only in their browser and removed on logout. The Vercel function under `api/` uses it to call Gemini for signed-in users and never stores it, so generation runs on each user's own quota.
+The app uses the open `segmind/tiny-sd` model on CPU. It does not need an API key, Supabase project, Google sign-in, or paid image-generation service. The model weights are downloaded from Hugging Face the first time you generate an image and then run locally. The model is licensed under [CreativeML Open RAIL-M](https://huggingface.co/segmind/tiny-sd).
 
-| Variable | Purpose |
-| --- | --- |
-| `VITE_SUPABASE_URL` | Supabase project URL. Public. |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key (`sb_publishable_...`). Public. |
-
-**Production:** set both in Vercel under Project → Settings → Environment Variables.
-
-**Local:** copy the example file and fill it in:
-
-```bash
-cp .env.example .env
-```
-
-### Supabase setup
-
-1. Create a project at [supabase.com](https://supabase.com), then copy the project URL and publishable key from Project Settings → API Keys.
-2. Under Authentication → URL Configuration, set **Site URL** to your production URL and add `http://localhost:3000` to **Redirect URLs**. Google sign-in sends users back here.
-
-### Google sign-in
-
-1. In [Google Cloud Console](https://console.cloud.google.com/auth/clients/create), create an OAuth client of type **Web application**.
-   - **Authorized JavaScript origins:** your production URL and `http://localhost:3000`.
-   - **Authorized redirect URIs:** the callback URL shown in Supabase under Authentication → Sign In / Providers → Google. It looks like `https://<project-ref>.supabase.co/auth/v1/callback`.
-2. On the Google Auth Platform consent screen, add the `openid`, `userinfo.email` and `userinfo.profile` scopes, and set the app name and logo users will see.
-3. In Supabase under Authentication → Sign In / Providers → Google, enable the provider and paste the client ID and client secret.
+This setup requires Python 3.14, about 16 GB of RAM, several GB of free storage, and patience: this PC's CPU may take several minutes per image, and the six images are generated sequentially. Results appear in the app as each one finishes. Generated output is upscaled from 512-pixel model output, so quality may be lower than a hosted image model.
 
 ## Running
 
-Local development uses the [Vercel CLI](https://vercel.com/docs/cli), which serves the frontend and the `api/` functions together, as in production:
+Install Node.js and Python 3.14, then install the project and local model dependencies:
 
 ```bash
-npm install -g vercel
+npm install
 ```
+
+In PowerShell, run this once to create the Python environment and install CPU-only PyTorch and the image model libraries:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-local-model.ps1
+```
+
+Start the app and local model server together:
 
 ```bash
-vercel link
+npm run dev
 ```
 
-```bash
-vercel dev
-```
-
-Open http://localhost:3000
+Open the URL printed by Vite, usually http://localhost:5173. The first image request downloads the model files; later generations use the local copy.
 
 ## Build
 

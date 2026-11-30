@@ -1,10 +1,6 @@
-
-
-
-
 import React, { useState, DragEvent, ChangeEvent } from 'react';
+import { ImagePlus, UploadCloud } from 'lucide-react';
 import { cn } from '../lib/utils';
-import PolaroidCard from './PolaroidCard';
 
 interface ImageUploaderProps {
     uploadedImage: string | null;
@@ -32,7 +28,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ uploadedImage, onImageUpl
             if (e.dataTransfer.files[0].type.startsWith('image/')) {
                 onImageUpload(e.dataTransfer.files[0]);
             } else {
-                console.warn("Please drop an image file.");
+                console.warn('Please drop an image file.');
             }
         }
     };
@@ -40,35 +36,40 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ uploadedImage, onImageUpl
     return (
         <label
             htmlFor="file-upload"
-            className="cursor-pointer group transform hover:scale-105 transition-transform duration-300 w-full"
+            className="group block w-full cursor-pointer"
             onDragEnter={(e) => handleDragEvents(e, true)}
             onDragLeave={(e) => handleDragEvents(e, false)}
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
         >
             <div className={cn(
-                "w-full aspect-square rounded-md flex items-center justify-center border-2 border-dashed border-neutral-600 transition-colors relative",
-                isDragging && "border-yellow-400 bg-neutral-800",
-                { 'p-0 border-none': uploadedImage }
+                'relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#d9d4e5] bg-white transition-all duration-200 sm:aspect-[5/4]',
+                isDragging && 'border-[#7764e8] bg-[#f3f0ff] ring-4 ring-violet-100',
+                uploadedImage && 'border-solid border-[#e7e3ef]'
             )}>
                 {uploadedImage ? (
-                    <img src={uploadedImage} alt="Uploaded preview" className="w-full h-full object-cover rounded-md" />
+                    <>
+                        <img src={uploadedImage} alt="Uploaded preview" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 pt-12">
+                            <span className="text-sm font-semibold text-white">Photo ready</span>
+                            <span className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                                <UploadCloud className="h-3.5 w-3.5" />
+                                Change photo
+                            </span>
+                        </div>
+                    </>
                 ) : (
-                    <div className="text-center text-neutral-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        <p className="mt-2 font-permanent-marker text-xl">Upload Photo</p>
+                    <div className="flex flex-col items-center px-5 text-center">
+                        <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-[22px] bg-[#f2efff] text-[#7262d4] shadow-[inset_0_0_0_1px_rgba(114,98,212,0.08)] transition-transform duration-200 group-hover:-translate-y-1">
+                            <ImagePlus className="h-7 w-7" strokeWidth={1.7} />
+                        </span>
+                        <p className="text-base font-bold text-[#3d3b4a]">{isDragging ? 'Drop your photo here' : 'Drop your photo to get started'}</p>
+                        <p className="mt-1.5 text-sm text-[#92909c]">or <span className="font-semibold text-[#6d5bd0] underline decoration-[#d8d1ff] underline-offset-4">browse files</span></p>
+                        <span className="mt-5 rounded-full bg-[#f5f4f8] px-3 py-1 text-[11px] font-medium text-[#92909c]">PNG, JPG or WEBP</span>
                     </div>
                 )}
             </div>
-            <div className="text-center px-2 py-4 mt-4">
-                <p className="font-permanent-marker text-2xl truncate text-white">
-                    {uploadedImage ? "Different Photo" : "Click or Drag & Drop"}
-                </p>
-            </div>
-            <input id="file-upload" type="file" className="hidden" accept="image/png, image/jpeg, image/webp" onChange={handleFileChange} />
+            <input id="file-upload" type="file" className="sr-only" accept="image/png, image/jpeg, image/webp" onChange={handleFileChange} />
         </label>
     );
 };

@@ -38,7 +38,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-md mx-auto bg-neutral-900/80 backdrop-blur-sm rounded-lg p-6 border border-neutral-700"
+            className="mx-auto w-full max-w-md rounded-2xl border border-[#e9e7ed] bg-white/95 p-6 shadow-[0_20px_55px_rgba(42,38,64,0.1)] backdrop-blur-sm"
         >
             <div className="text-center mb-4">
                 <motion.div
@@ -46,12 +46,12 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
                     transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                     className="inline-block mb-3"
                 >
-                    <RefreshCw className="h-8 w-8 text-yellow-400" />
+                    <RefreshCw className="h-8 w-8 text-[#7665db]" />
                 </motion.div>
-                <h3 className="font-permanent-marker text-xl text-neutral-200 mb-2">
+                <h3 className="mb-2 text-xl font-bold text-[#302f3e]">
                     Creating Your Thumbnails
                 </h3>
-                <p className="text-sm text-neutral-400">
+                <p className="text-sm leading-relaxed text-[#858390]">
                     {message || steps[currentStep]}
                 </p>
 
@@ -60,7 +60,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mt-3 flex items-center justify-center gap-2 text-xs text-neutral-500"
+                        className="mt-3 flex items-center justify-center gap-2 text-xs text-[#8b8995]"
                     >
                         <Layers className="h-3 w-3" />
                         <span>
@@ -72,9 +72,9 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
             </div>
 
             
-            <div className="w-full bg-neutral-800 rounded-full h-2 mb-4">
+            <div className="mb-4 h-2 w-full overflow-hidden rounded-full bg-[#eeedf3]">
                 <motion.div
-                    className="bg-gradient-to-r from-yellow-400 to-yellow-600 h-2 rounded-full"
+                    className="h-2 rounded-full bg-gradient-to-r from-[#7764e8] to-[#e88777]"
                     initial={{ width: 0 }}
                     animate={{ width: `${percentage}%` }}
                     transition={{ duration: 0.5, ease: "easeOut" }}
@@ -82,7 +82,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
             </div>
 
             
-            <div className="flex justify-between text-sm text-neutral-400">
+            <div className="flex justify-between text-sm text-[#858390]">
                 <span>{current} of {total}</span>
                 <span>{percentage}%</span>
             </div>
@@ -93,7 +93,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
                     <motion.div
                         key={i}
                         className={`w-2 h-2 rounded-full ${
-                            i < current ? 'bg-yellow-400' : 'bg-neutral-600'
+                            i < current ? 'bg-[#7764e8]' : 'bg-[#e6e3ec]'
                         }`}
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
